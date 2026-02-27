@@ -1,154 +1,318 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dosya — мощный сервис парсинга сайтов. Собирайте данные быстро, надёжно и в удобном формате.">
+    <meta name="keywords" content="парсинг, парсер сайтов, сбор данных, web scraping, Dosya">
+    <meta property="og:title" content="Dosya — Парсинг сайтов">
+    <meta property="og:description"
+        content="Мощный сервис парсинга сайтов. Собирайте данные быстро, надёжно и в удобном формате.">
+    <meta property="og:type" content="website">
     <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
-    <title>Dosya</title>
+    <title>Dosya — Парсинг сайтов</title>
     <link rel="stylesheet" href="./styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 
 <body>
+
+    <!-- Loading screen -->
+    <div id="loading_screen">
+        <div class="loader_ring"></div>
+    </div>
+
     <!-- Navbar -->
-    <header>
+    <header id="main_header">
         <nav>
             <div class="container_navbar">
                 <div class="main_logo">
-                    <img src="./assets/main_logo.png" alt="logo">
+                    <img src="./assets/main_logo.png" alt="Dosya logo">
                 </div>
+
+                <ul class="navbar_link" id="nav_links">
+                    <li><a href="#home_section">Главная</a></li>
+                    <li><a href="#features_section">Возможности</a></li>
+                    <li><a href="#character_section">Персонаж</a></li>
+                    <li><a href="#pricing_section">Тарифы</a></li>
+                </ul>
+
+                <div class="nav_cta">
+                    <a href="http://localhost:3000/auth" class="nav_btn_login">Войти</a>
+                    <a href="http://localhost:3000/register" class="nav_btn_register">Регистрация</a>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </nav>
     </header>
     <!-- //////////////////// -->
 
     <!-- Home -->
-    <div class="container_home">
+    <section id="home_section">
+        <canvas id="particle_canvas"></canvas>
+        <div class="container_home">
 
-        <div id="flex_1_home" style="flex: 0;">
+            <div id="flex_1_home" style="flex: 0;">
 
-            <div class="item_1">
+                <div class="item_1">
 
-                <div class="link_social">
-                    <div>FACEBOOK</div>
-                    <div>INSTAGRAM</div>
-                    <div>TWITCH</div>
-                </div>
+                    <div class="link_social">
+                        <a href="#" aria-label="Facebook">FACEBOOK</a>
+                        <a href="#" aria-label="Instagram">INSTAGRAM</a>
+                        <a href="#" aria-label="Twitch">TWITCH</a>
+                    </div>
 
-                <div id="text_home" style="margin-left: 20px; transform: translateY(100px); opacity: 0; transition: 1s;">
-                    <div class="container_fire">
-                        <div>
-                            <img src="./assets/fire.svg" alt="fire">
+                    <div id="text_home"
+                        style="margin-left: 20px; transform: translateY(100px); opacity: 0; transition: 1s;">
+                        <div class="container_fire">
+                            <div>
+                                <img src="./assets/fire.svg" alt="fire">
+                            </div>
+                            <div>Парсинг сайт</div>
                         </div>
-                        <div>Парсинг сайт</div>
+
+                        <div class="main_text">Собирай данные<br>Без усилий</div>
+
+                        <div class="welcome_lorem">Мощный инструмент для парсинга любых сайтов.
+                            Быстро, надёжно и в удобном для вас формате.</div>
+
+                        <div class="btn_welcome">
+                            <a href="http://localhost:3000/auth">
+                                <div class="btn2" id="btn_login">Войти в систему</div>
+                            </a>
+                            <a href="http://localhost:3000/register">
+                                <div class="btn1" id="btn_register">Зарегистрироваться</div>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="main_text">Lorem ipsum dolor sit amet.</div>
-
-                    <div class="welcome_lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Felis, nec donec
-                        in morbi pulvinar.
-                        Enim non pulvinar neque.</div>
-
-                    <div class="btn_welcome">
-                        <a href="http://localhost:3000/auth">
-                            <div class="btn2">Войти в систему</div>
-                        </a>
-                        <a href="http://localhost:3000/register">
-                            <div class="btn1">Загистироваться</div>
-                        </a>
-                    </div>
                 </div>
 
             </div>
 
+
+            <div class="item_2" style="flex: 10">
+            </div>
+
         </div>
-
-
-        <div class="item_2" style="flex: 10">
-        </div>
-
-    </div>
+    </section>
     <!-- ////////////////////// -->
 
-    <!-- Shop -->
-    <div class="container_shop">
-        <h2 id="fire_shop"><img src="./assets/fire.svg" alt="fire">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est, expedita?</h2>
-        <h1 id="game_title_shop">Lorem ipsum dolor sit amet.</h1>
-        <p id="p_shop">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem
-            aperiam</p>
+    <!-- Stats Section -->
+    <section class="container_stats" id="stats_section">
+        <div class="stats_grid">
+            <div class="stat_item">
+                <div class="stat_number" data-target="12500">0</div>
+                <div class="stat_label">Сайтов спарсено</div>
+            </div>
+            <div class="stat_item">
+                <div class="stat_number" data-target="4800">0</div>
+                <div class="stat_label">Активных пользователей</div>
+            </div>
+            <div class="stat_item">
+                <div class="stat_number" data-target="98">0</div>
+                <div class="stat_label">% Успешных запросов</div>
+            </div>
+            <div class="stat_item">
+                <div class="stat_number" data-target="350">0</div>
+                <div class="stat_label">Тысяч запросов в день</div>
+            </div>
+        </div>
+    </section>
+    <!-- ////////////// -->
 
+    <!-- Shop / Features -->
+    <section class="container_shop" id="features_section">
+        <h2 id="fire_shop"><img src="./assets/fire.svg" alt="fire">Почему выбирают нас</h2>
+        <h1 id="game_title_shop">Всё что нужно<br>для парсинга</h1>
+        <p id="p_shop">Dosya предоставляет полный набор инструментов для сбора, обработки и экспорта данных с любых
+            сайтов</p>
 
         <div class="card_container">
             <div class="card">
                 <div class="card_1 card_left">
-                    <div><img src="./assets/box.svg" alt="box"></div>
+                    <div><img src="./assets/box.svg" alt="Скорость"></div>
                     <div>
-                        <div class="head_card">Lorem, ipsum dolor.</div>
-                        <div class="title_card">Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt, assumenda.</div>
+                        <div class="head_card">⚡ Высокая скорость</div>
+                        <div class="title_card">Парсим тысячи страниц в минуту благодаря многопоточной обработке и
+                            оптимизированным алгоритмам.</div>
                     </div>
                 </div>
 
                 <div class="card_1 card_left">
-                    <div><img src="./assets/box.svg" alt="box"></div>
+                    <div><img src="./assets/box.svg" alt="Форматы"></div>
                     <div>
-                        <div class="head_card">Lorem, ipsum.</div>
-                        <div class="title_card">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusamus, ea.</div>
+                        <div class="head_card">📦 Любые форматы</div>
+                        <div class="title_card">Экспортируйте данные в JSON, CSV, Excel или напрямую в вашу базу данных
+                            MySQL / PostgreSQL.</div>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card_1 card_rigth">
-                    <div><img src="./assets/box.svg" alt="box"></div>
+                    <div><img src="./assets/box.svg" alt="Защита"></div>
                     <div>
-                        <div class="head_card">Lorem, ipsum.</div>
-                        <div class="title_card">Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore, dignissimos?</div>
+                        <div class="head_card">🛡️ Обход защит</div>
+                        <div class="title_card">Автоматическая ротация прокси и User-Agent позволяет обходить
+                            большинство антибот-систем.</div>
                     </div>
                 </div>
 
                 <div class="card_1 card_rigth">
-                    <div><img src="./assets/box.svg" alt="box"></div>
+                    <div><img src="./assets/box.svg" alt="API"></div>
                     <div>
-                        <div class="head_card">Lorem ipsum dolor sit amet.</div>
-                        <div class="title_card">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis, voluptas!</div>
+                        <div class="head_card">🔗 Простой API</div>
+                        <div class="title_card">Интегрируйте Dosya в ваш проект с помощью REST API. Документация и SDK
+                            для популярных языков.</div>
                     </div>
                 </div>
             </div>
         </div>
 
-    </div>
+    </section>
     <!-- ////////////// -->
 
-    <!-- person -->
-
-    <div class="container_person">
+    <!-- Person / Character -->
+    <section class="container_person" id="character_section">
 
         <div style="width: 100%;">
             <img class="person" src="./assets/pattern.svg" alt="pattern">
         </div>
 
         <div style="width: 100%;">
-            <h2><img src="./assets/fire.svg" alt="fire">Lorem, ipsum dolor.</h2>
+            <h2><img src="./assets/fire.svg" alt="fire">Персонализация</h2>
             <h1>
-                Customize your
+                Настрой своего
                 <br>
-                Own Character
+                Персонажа
             </h1>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Natus repellendus ratione odit ad hic temporibus voluptas pariatur reiciendis rerum itaque.</p>
+            <p>Выбери аватар и кастомизируй профиль под себя. Зарабатывай очки за активность и открывай новые скины.</p>
             <div class="img_person">
-                <div><img src="./assets/game_1.png" alt="1"></div>
-                <div><img src="./assets/game_2.png" alt="2"></div>
-                <div><img src="./assets/game_3.png" alt="3"></div>
+                <div class="char_card" data-char="0"><img src="./assets/game_1.png" alt="Персонаж 1"></div>
+                <div class="char_card active_char" data-char="1"><img src="./assets/game_2.png" alt="Персонаж 2"></div>
+                <div class="char_card" data-char="2"><img src="./assets/game_3.png" alt="Персонаж 3"></div>
             </div>
         </div>
-    </div>
+    </section>
+    <!-- /////////////////////// -->
 
-    <!--  -->
-    <i class="bi bi-arrow-up-square-fill"></i>
-    <!--  -->
+    <!-- Pricing Section -->
+    <section class="container_pricing" id="pricing_section">
+        <h2 class="pricing_sub"><img src="./assets/fire.svg" alt="fire">Выберите план</h2>
+        <h1 class="pricing_title">Простые и прозрачные<br>тарифы</h1>
+        <p class="pricing_desc">Начните бесплатно, масштабируйтесь по мере роста</p>
 
-    <!-- /////////////////////////// -->
+        <div class="pricing_grid">
+
+            <div class="pricing_card">
+                <div class="plan_name">Free</div>
+                <div class="plan_price"><span class="price_num">0</span><span class="price_cur">₸/мес</span></div>
+                <ul class="plan_features">
+                    <li>✓ 500 запросов в день</li>
+                    <li>✓ 3 проекта</li>
+                    <li>✓ Экспорт JSON</li>
+                    <li class="disabled">✗ Прокси ротация</li>
+                    <li class="disabled">✗ Приоритетная поддержка</li>
+                </ul>
+                <a href="http://localhost:3000/register" class="plan_btn plan_btn_outline">Начать бесплатно</a>
+            </div>
+
+            <div class="pricing_card pricing_featured">
+                <div class="plan_badge">Популярный</div>
+                <div class="plan_name">Pro</div>
+                <div class="plan_price"><span class="price_num">4 900</span><span class="price_cur">₸/мес</span></div>
+                <ul class="plan_features">
+                    <li>✓ 50 000 запросов в день</li>
+                    <li>✓ Неограниченные проекты</li>
+                    <li>✓ JSON, CSV, Excel</li>
+                    <li>✓ Прокси ротация</li>
+                    <li class="disabled">✗ Приоритетная поддержка</li>
+                </ul>
+                <a href="http://localhost:3000/register" class="plan_btn plan_btn_primary">Выбрать Pro</a>
+            </div>
+
+            <div class="pricing_card">
+                <div class="plan_name">Enterprise</div>
+                <div class="plan_price"><span class="price_num">19 900</span><span class="price_cur">₸/мес</span></div>
+                <ul class="plan_features">
+                    <li>✓ Безлимитные запросы</li>
+                    <li>✓ Выделенные серверы</li>
+                    <li>✓ Все форматы + API</li>
+                    <li>✓ Прокси ротация</li>
+                    <li>✓ Приоритетная поддержка 24/7</li>
+                </ul>
+                <a href="http://localhost:3000/register" class="plan_btn plan_btn_outline">Связаться с нами</a>
+            </div>
+
+        </div>
+    </section>
+    <!-- /////////////////////// -->
+
+    <!-- Footer -->
+    <footer class="site_footer">
+        <div class="footer_inner">
+            <div class="footer_brand">
+                <img src="./assets/main_logo.png" alt="Dosya logo" class="footer_logo">
+                <p>Мощный сервис парсинга данных для бизнеса и разработчиков.</p>
+                <div class="footer_socials">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Twitch">TW</a>
+                </div>
+            </div>
+
+            <div class="footer_col">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="#features_section">Возможности</a></li>
+                    <li><a href="#pricing_section">Тарифы</a></li>
+                    <li><a href="#">API Документация</a></li>
+                    <li><a href="#">Статус системы</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_col">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Пресс-кит</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_col">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                    <li><a href="#">Условия использования</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer_bottom">
+            <p>© 2026 Dosya. Все права защищены.</p>
+        </div>
+    </footer>
+    <!-- /////////////////////// -->
+
+    <button class="scroll_top" id="scroll_top" aria-label="Наверх">
+        <i class="bi bi-arrow-up-square-fill"></i>
+    </button>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
     <script src="./script/script.js"></script>
 </body>
 
